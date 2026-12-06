@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>นักท่องเที่ยวอุทยานแห่งชาติดอยผ้าห่มปก</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--tx:#1b1f24;--mu:#667085;--ac:#0f766e;--acx:#fff;--bd:#e0e4e9;--dg:#b42318;--soft:#e3f3f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1418;--card:#192027;--tx:#eef1f4;--mu:#9aa4b0;--ac:#2dd4bf;--acx:#06201d;--bd:#2a323b;--dg:#f97066;--soft:#12302d}}
+:root[data-theme="dark"]{--bg:#0f1418;--card:#192027;--tx:#eef1f4;--mu:#9aa4b0;--ac:#2dd4bf;--acx:#06201d;--bd:#2a323b;--dg:#f97066;--soft:#12302d}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans Thai","Sarabun",sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:19px;margin:4px 0 12px}
+h2{font-size:15px;margin:22px 0 8px;color:var(--mu);font-weight:600}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx)}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.sum div{flex:1;background:var(--soft);border-radius:12px;padding:10px 12px}
+.sum small{display:block;color:var(--mu);font-size:12px}
+.sum b{font-size:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.lb{font-size:14px;color:var(--mu)}
+.n{font-size:38px;font-weight:700;text-align:center;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.bt{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px}
+.bt button{padding:11px 0;font-size:15px;font-weight:600;background:var(--ac);color:var(--acx)}
+.bt button.m{background:transparent;color:var(--dg);border:1px solid var(--dg)}
+.bt button:active,.act button:active{opacity:.7}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.act button{padding:14px;font-size:16px;font-weight:600}
+.sv{background:var(--ac);color:var(--acx)}
+.rs{background:transparent;color:var(--dg);border:1px solid var(--dg)}
+.it{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.it .t{flex:1;min-width:0}
+.it .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .t small{color:var(--mu);font-size:12px}
+.it button{padding:9px 12px;font-size:14px;background:var(--soft);color:var(--tx)}
+.it button.d{color:var(--dg)}
+.ex{width:100%;margin-bottom:10px;padding:12px;font-size:15px;font-weight:600;background:var(--soft);color:var(--tx);border:1px solid var(--bd)}
+.emp{color:var(--mu);font-size:14px;text-align:center;padding:14px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.ov.on{display:flex}
+.box{background:var(--card);border-radius:16px;padding:20px;max-width:340px;width:100%}
+.box p{margin:0 0 16px;line-height:1.5}
+.box .r{display:flex;gap:10px}
+.box button{flex:1;padding:12px;font-size:16px;font-weight:600;background:var(--soft);color:var(--tx)}
+.box button.ok{background:var(--dg);color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📊 นักท่องเที่ยวอุทยานแห่งชาติดอยผ้าห่มปก</h1>
+  <input type="text" id="nm" placeholder="ตั้งชื่อรอบ" maxlength="60">
+  <div class="sum">
+    <div><small>นักท่องเที่ยว (รวมทั้งหมด)</small><b id="tp">0</b></div>
+    <div><small>ยานพาหนะ (รวมทั้งหมด)</small><b id="tv">0</b></div>
+    <div><small>นักท่องเที่ยวต่างชาติ</small><b id="tf">0</b></div>
+    <div><small>นักท่องเที่ยวชาวไทย</small><b id="tt">0</b></div>
+    <div><small>ยานพาหนะรถยนต์</small><b id="tc">0</b></div>
+    <div><small>ยานพาหนะรถจักรยานยนต์</small><b id="tm">0</b></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="act">
+    <button class="sv" id="save">💾 บันทึกรอบ</button>
+    <button class="rs" id="reset">🔄 เริ่มนับใหม่</button>
+  </div>
+  <h2>รอบที่บันทึกไว้</h2>
+  <button class="ex" id="exp">📥 ส่งออกเป็นไฟล์ Excel (CSV)</button>
+  <div id="list"></div>
+</div>
+<div class="ov" id="ov"><div class="box"><p id="msg"></p><div class="r"><button id="no">ยกเลิก</button><button class="ok" id="yes">ยืนยัน</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const CATS=[["child","เด็ก","👧"],["adult","ผู้ใหญ่","🧑"],["senior","ผู้สูงอายุ","👴"],["foreign","ชาวต่างชาติ","🌍"],["car","รถยนต์","🚗"],["moto","รถจักรยานยนต์","🏍️"]];
+const KEY="tourist-counter-v1";
+const $=id=>document.getElementById(id);
+const blank=()=>({name:"",counts:Object.fromEntries(CATS.map(c=>[c[0],0])),savedId:null});
+let S={current:blank(),saved:[]};
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&p.current){S={current:Object.assign(blank(),p.current),saved:Array.isArray(p.saved)?p.saved:[]}}}}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)}
+function ask(text,fn){$("msg").textContent=text;$("ov").classList.add("on");$("yes").onclick=()=>{$("ov").classList.remove("on");fn()};$("no").onclick=()=>$("ov").classList.remove("on")}
+function people(c){return c.child+c.adult+c.senior+c.foreign}
+function dirty(){
+  const c=S.current,s=S.saved.find(x=>x.id===c.savedId);
+  if(!s)return c.name.trim()!==""||CATS.some(k=>c.counts[k[0]]>0);
+  return s.name!==c.name||CATS.some(k=>s.counts[k[0]]!==c.counts[k[0]]);
+}
+function build(){
+  $("grid").innerHTML=CATS.map(([k,n,i])=>`<div class="card"><div class="lb">${i} ${n}</div><div class="n" id="n-${k}">0</div><div class="bt"><button class="m" data-k="${k}" data-d="-1">−1</button><button data-k="${k}" data-d="1">+1</button><button data-k="${k}" data-d="5">+5</button><button data-k="${k}" data-d="10">+10</button></div></div>`).join("");
+}
+function nums(){
+  const c=S.current.counts;
+  CATS.forEach(([k])=>{$("n-"+k).textContent=c[k]});
+  $("tp").textContent=people(c);
+  $("tv").textContent=c.car+c.moto;
+  $("tf").textContent=c.foreign;
+  $("tt").textContent=c.child+c.adult+c.senior;
+  $("tc").textContent=c.car;
+  $("tm").textContent=c.moto;
+}
+function fmt(t){try{return new Date(t).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"})}catch(e){return ""}}
+function renderList(){
+  const L=$("list");
+  if(!S.saved.length){L.innerHTML='<div class="emp">ยังไม่มีรอบที่บันทึกไว้</div>';return}
+  L.innerHTML=S.saved.slice().sort((a,b)=>b.updated-a.updated).map(s=>`<div class="it"><div class="t"><b>${esc(s.name)}</b><small>คน ${people(s.counts)} · ต่างชาติ ${s.counts.foreign} · รถ ${s.counts.car} · จยย. ${s.counts.moto}<br>${fmt(s.updated)}</small></div><button data-o="${s.id}">เปิด</button><button class="d" data-x="${s.id}">ลบ</button></div>`).join("");
+}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function all(){$("nm").value=S.current.name;nums();renderList()}
+
+$("grid").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const k=b.dataset.k,d=+b.dataset.d,c=S.current.counts;
+  c[k]=Math.max(0,c[k]+d);nums();persist();
+  if(navigator.vibrate)try{navigator.vibrate(8)}catch(x){}
+});
+$("nm").addEventListener("input",e=>{S.current.name=e.target.value;persist()});
+$("save").onclick=()=>{
+  const c=S.current;
+  if(!c.name.trim()){c.name="รอบที่ "+(S.saved.length+1)}
+  const snap=JSON.parse(JSON.stringify(c.counts));
+  const ex=S.saved.find(x=>x.id===c.savedId);
+  if(ex){ex.name=c.name;ex.counts=snap;ex.updated=Date.now()}
+  else{const id="r"+Date.now();S.saved.push({id,name:c.name,counts:snap,updated:Date.now()});c.savedId=id}
+  persist();all();toast("บันทึกรอบแล้ว ✓");
+};
+$("reset").onclick=()=>ask("เริ่มนับใหม่ใช่ไหม?\nตัวเลขปัจจุบันจะกลับเป็น 0 (รอบที่บันทึกไว้แล้วจะไม่หาย)",()=>{S.current=blank();persist();all();toast("เริ่มนับใหม่แล้ว")});
+$("msg").style.whiteSpace="pre-line";
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.o){
+    const s=S.saved.find(x=>x.id===b.dataset.o);if(!s)return;
+    const open=()=>{S.current={name:s.name,counts:JSON.parse(JSON.stringify(s.counts)),savedId:s.id};persist();all();window.scrollTo({top:0,behavior:"smooth"});toast("เปิดรอบ: "+s.name)};
+    if(dirty())ask("รอบปัจจุบันยังไม่ได้บันทึก ถ้าเปิดรอบอื่นข้อมูลที่ยังไม่บันทึกจะหายไป ต้องการเปิดเลยไหม?",open);else open();
+  }else if(b.dataset.x){
+    const s=S.saved.find(x=>x.id===b.dataset.x);if(!s)return;
+    ask("ลบรอบ “"+s.name+"” ใช่ไหม? ลบแล้วกู้คืนไม่ได้",()=>{
+      S.saved=S.saved.filter(x=>x.id!==s.id);
+      if(S.current.savedId===s.id)S.current.savedId=null;
+      persist();renderList();toast("ลบแล้ว");
+    });
+  }
+});
+$("exp").onclick=()=>{
+  if(!S.saved.length){toast("ยังไม่มีรอบที่บันทึกไว้");return}
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const rows=[["ชื่อรอบ","บันทึกล่าสุด","เด็ก","ผู้ใหญ่","ผู้สูงอายุ","ชาวต่างชาติ","นักท่องเที่ยวรวม","รถยนต์","รถจักรยานยนต์","ยานพาหนะรวม"]];
+  S.saved.slice().sort((a,b)=>a.updated-b.updated).forEach(s=>{
+    const c=s.counts;
+    rows.push([s.name,fmt(s.updated),c.child,c.adult,c.senior,c.foreign,people(c),c.car,c.moto,c.car+c.moto]);
+  });
+  const csv="\uFEFF"+rows.map(r=>r.map(q).join(",")).join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="สถิตินักท่องเที่ยว.csv";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast("ส่งออกไฟล์แล้ว");
+};
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+build();all();
+</script>
+</body>
+</html>
