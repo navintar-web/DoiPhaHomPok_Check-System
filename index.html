@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>นักท่องเที่ยวอุทยานแห่งชาติดอยผ้าห่มปก</title>
+<title>ระบบนับนักท่องเที่ยวอุทยานแห่งชาติดอยผ้าห่มปก</title>
 <style>
 :root{--bg:#f4f6f8;--card:#fff;--tx:#1b1f24;--mu:#667085;--ac:#0f766e;--acx:#fff;--bd:#e0e4e9;--dg:#b42318;--soft:#e3f3f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1418;--card:#192027;--tx:#eef1f4;--mu:#9aa4b0;--ac:#2dd4bf;--acx:#06201d;--bd:#2a323b;--dg:#f97066;--soft:#12302d}}
@@ -18,9 +18,13 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Noto Sans Thai","Sarabun",sans-serif;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
-h1{font-size:19px;margin:4px 0 12px}
+.hd{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.hd img{width:56px;height:56px;flex:none}
+h1{font-size:19px;line-height:1.4;margin:0}
 h2{font-size:15px;margin:22px 0 8px;color:var(--mu);font-weight:600}
-input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx)}
+.dl{display:block;font-size:13px;color:var(--mu);margin:0 0 4px}
+input[type=date]{min-height:48px;text-align:left}
+input[type=text],input[type=date]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx)}
 .sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .sum div{flex:1;background:var(--soft);border-radius:12px;padding:10px 12px}
 .sum small{display:block;color:var(--mu);font-size:12px}
@@ -34,6 +38,10 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px}
 .bt button{padding:11px 0;font-size:15px;font-weight:600;background:var(--ac);color:var(--acx)}
 .bt button.m{background:transparent;color:var(--dg);border:1px solid var(--dg)}
 .bt button:active,.act button:active{opacity:.7}
+.un{background:var(--soft);color:var(--tx);border:1px solid var(--bd);line-height:1.3}
+.un:disabled{opacity:.45}
+.sva{width:100%;margin-top:10px;padding:14px;font-size:16px;font-weight:600}
+.sva:active{opacity:.7}
 .act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .act button{padding:14px;font-size:16px;font-weight:600}
 .sv{background:var(--ac);color:var(--acx)}
@@ -44,8 +52,36 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px}
 .it .t small{color:var(--mu);font-size:12px}
 .it button{padding:9px 12px;font-size:14px;background:var(--soft);color:var(--tx)}
 .it button.d{color:var(--dg)}
-.ex{width:100%;margin-bottom:10px;padding:12px;font-size:15px;font-weight:600;background:var(--soft);color:var(--tx);border:1px solid var(--bd)}
+.ex{width:100%;margin:20px 0 6px;padding:12px;font-size:15px;font-weight:600;background:var(--soft);color:var(--tx);border:1px solid var(--bd)}
+#pdf{margin-top:8px}
+.hint{font-size:12px;color:var(--mu);line-height:1.5;margin:6px 2px 0}
 .emp{color:var(--mu);font-size:14px;text-align:center;padding:14px}
+.tabs{display:flex;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;font-size:15px;font-weight:600;background:transparent;color:var(--mu)}
+.tabs button.on{background:var(--card);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.sel{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx)}
+.br{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:8px;margin-bottom:8px;font-size:14px}
+.br b{text-align:right}
+.tr{height:18px;background:var(--soft);border-radius:9px;overflow:hidden}
+.tr i{display:block;height:100%;background:var(--ac);border-radius:9px}
+.sh{display:flex;height:30px;border-radius:15px;overflow:hidden;background:var(--soft)}
+.sh i{display:flex;align-items:center;justify-content:center;background:var(--ac);color:var(--acx);font-style:normal;font-size:13px;font-weight:700}
+.lg{display:flex;gap:14px;font-size:13px;color:var(--mu);margin:8px 0}
+.lg s{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--ac);margin-right:5px;text-decoration:none}
+.vc{padding-left:34px}
+.plot{position:relative;height:180px;margin-top:22px}
+.gl{position:absolute;left:0;right:0;height:0;border-top:1px solid var(--bd)}
+.gl span{position:absolute;left:-34px;width:28px;text-align:right;top:-8px;font-size:11px;color:var(--mu)}
+.cols2{position:absolute;inset:0;display:flex;align-items:flex-end;gap:8px;padding:0 6px}
+.vcol{flex:1;height:100%;display:flex;align-items:flex-end}
+.vcol i{position:relative;width:100%;background:var(--ac);border-radius:6px 6px 0 0;min-height:1px}
+.vcol em{position:absolute;top:-17px;left:-6px;right:-6px;text-align:center;font-size:12px;font-style:normal;font-weight:600}
+.vls{display:flex;gap:8px;padding:0 6px;margin-top:6px}
+.vl{flex:1;text-align:center;font-size:11px;line-height:1.3;color:var(--mu);overflow-wrap:anywhere}
+i.b2,s.b2{background:#d97706}
+.sh i.b2{color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) i.b2,:root:not([data-theme="light"]) s.b2{background:#fbbf24}}
+:root[data-theme="dark"] i.b2,:root[data-theme="dark"] s.b2{background:#fbbf24}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
 .ov.on{display:flex}
 .box{background:var(--card);border-radius:16px;padding:20px;max-width:340px;width:100%}
@@ -55,46 +91,98 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px}
 .box button.ok{background:var(--dg);color:#fff}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
 .toast.on{opacity:1}
+#rep{display:none}
+.r-h{display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--ac);padding-bottom:10px;margin-bottom:12px}
+.r-h img{width:64px;height:64px}
+.r-h h1{font-size:20px;line-height:1.4;margin:0}
+.r-h p{margin:2px 0 0;font-size:12px;color:var(--mu)}
+.r-s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.r-s div{background:var(--soft);border-radius:8px;padding:8px 10px}
+.r-s small{display:block;font-size:11px;color:var(--mu)}
+.r-s b{font-size:20px}
+.r-k{break-inside:avoid}
+#rep h2{font-size:14px;margin:14px 0 6px;color:var(--tx)}
+#rep table{width:100%;border-collapse:collapse;font-size:11px}
+#rep th,#rep td{border:1px solid var(--bd);padding:4px 5px;text-align:center}
+#rep td:first-child,#rep th:first-child{text-align:left}
+#rep th{background:var(--soft)}
+#rep tfoot td{font-weight:700;background:var(--soft)}
+#rep tr{break-inside:avoid}
+@page{size:A4;margin:14mm}
+@media print{
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--card:#fff;--tx:#111;--mu:#555;--ac:#0f766e;--acx:#fff;--bd:#ccc;--soft:#e8f1f0}
+body{background:#fff}
+.wrap,.ov,.toast{display:none!important}
+#rep{display:block}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>📊 นักท่องเที่ยวอุทยานแห่งชาติดอยผ้าห่มปก</h1>
-  <input type="text" id="nm" placeholder="ตั้งชื่อรอบ" maxlength="60">
+  <div class="hd"><img src="data:image/png;base64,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" alt="โลโก้อุทยานแห่งชาติดอยผ้าห่มปก" width="56" height="56"><h1>ระบบนับนักท่องเที่ยว<br>อุทยานแห่งชาติดอยผ้าห่มปก</h1></div>
+  <div class="tabs"><button class="on" data-p="0">นับ</button><button data-p="1">สรุป</button></div>
+  <section id="p0">
+  <input type="date" id="nm">
   <div class="sum">
     <div><small>นักท่องเที่ยว (รวมทั้งหมด)</small><b id="tp">0</b></div>
     <div><small>ยานพาหนะ (รวมทั้งหมด)</small><b id="tv">0</b></div>
-    <div><small>นักท่องเที่ยวต่างชาติ</small><b id="tf">0</b></div>
     <div><small>นักท่องเที่ยวชาวไทย</small><b id="tt">0</b></div>
     <div><small>ยานพาหนะรถยนต์</small><b id="tc">0</b></div>
+    <div><small>นักท่องเที่ยวต่างชาติ</small><b id="tf">0</b></div>
     <div><small>ยานพาหนะรถจักรยานยนต์</small><b id="tm">0</b></div>
   </div>
   <div class="grid" id="grid"></div>
   <div class="act">
-    <button class="sv" id="save">💾 บันทึกรอบ</button>
+    <button class="un" id="undo" disabled>↩ เลิกทำ</button>
     <button class="rs" id="reset">🔄 เริ่มนับใหม่</button>
   </div>
+  <button class="sv sva" id="save">💾 บันทึกรอบ</button>
   <h2>รอบที่บันทึกไว้</h2>
-  <button class="ex" id="exp">📥 ส่งออกเป็นไฟล์ Excel (CSV)</button>
   <div id="list"></div>
+  </section>
+  <section id="p1" hidden>
+    <select id="src" class="sel"></select>
+    <h2>แผนภูมิแท่ง</h2>
+    <div id="ch0"></div>
+    <h2>จำนวนแยกตามประเภท</h2>
+    <div id="ch1"></div>
+    <h2>สัดส่วนชาวไทยและต่างชาติ</h2>
+    <div id="ch2"></div>
+    <button class="ex" id="exp">📥 ส่งออกเป็นไฟล์ Excel (CSV)</button>
+    <button class="ex" id="pdf">🖨️ ส่งออกเป็นไฟล์ PDF</button>
+    <div class="hint">บน iPhone: ในหน้าพิมพ์ ให้ถ่างนิ้วที่ตัวอย่างหน้ากระดาษเพื่อเปิดเป็นไฟล์ แล้วกดปุ่มแชร์ → บันทึกลงไฟล์</div>
+  </section>
 </div>
+<div id="rep"></div>
 <div class="ov" id="ov"><div class="box"><p id="msg"></p><div class="r"><button id="no">ยกเลิก</button><button class="ok" id="yes">ยืนยัน</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 const CATS=[["child","เด็ก","👧"],["adult","ผู้ใหญ่","🧑"],["senior","ผู้สูงอายุ","👴"],["foreign","ชาวต่างชาติ","🌍"],["car","รถยนต์","🚗"],["moto","รถจักรยานยนต์","🏍️"]];
 const KEY="tourist-counter-v1";
 const $=id=>document.getElementById(id);
-const blank=()=>({name:"",counts:Object.fromEntries(CATS.map(c=>[c[0],0])),savedId:null});
+const iso=t=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const today=()=>iso(Date.now());
+function fmtDate(v){try{const[y,m,d]=v.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric"})}catch(e){return v}}
+const blank=()=>({name:"",date:today(),counts:Object.fromEntries(CATS.map(c=>[c[0],0])),savedId:null});
 let S={current:blank(),saved:[]};
 try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&p.current){S={current:Object.assign(blank(),p.current),saved:Array.isArray(p.saved)?p.saved:[]}}}}catch(e){}
+function relabel(){
+  const g={};
+  S.saved.filter(s=>s.date).forEach(s=>{(g[s.date]=g[s.date]||[]).push(s)});
+  Object.keys(g).forEach(d=>{
+    const a=g[d].sort((x,y)=>parseInt(x.id.slice(1))-parseInt(y.id.slice(1)));
+    a.forEach((s,i)=>{s.name=fmtDate(d)+(a.length>1?" (รอบที่ "+(i+1)+")":"")});
+  });
+}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)}
 function ask(text,fn){$("msg").textContent=text;$("ov").classList.add("on");$("yes").onclick=()=>{$("ov").classList.remove("on");fn()};$("no").onclick=()=>$("ov").classList.remove("on")}
 function people(c){return c.child+c.adult+c.senior+c.foreign}
 function dirty(){
   const c=S.current,s=S.saved.find(x=>x.id===c.savedId);
-  if(!s)return c.name.trim()!==""||CATS.some(k=>c.counts[k[0]]>0);
-  return s.name!==c.name||CATS.some(k=>s.counts[k[0]]!==c.counts[k[0]]);
+  if(!s)return CATS.some(k=>c.counts[k[0]]>0);
+  return (s.date||iso(s.updated))!==c.date||CATS.some(k=>s.counts[k[0]]!==c.counts[k[0]]);
 }
 function build(){
   $("grid").innerHTML=CATS.map(([k,n,i])=>`<div class="card"><div class="lb">${i} ${n}</div><div class="n" id="n-${k}">0</div><div class="bt"><button class="m" data-k="${k}" data-d="-1">−1</button><button data-k="${k}" data-d="1">+1</button><button data-k="${k}" data-d="5">+5</button><button data-k="${k}" data-d="10">+10</button></div></div>`).join("");
@@ -108,6 +196,7 @@ function nums(){
   $("tt").textContent=c.child+c.adult+c.senior;
   $("tc").textContent=c.car;
   $("tm").textContent=c.moto;
+  undoUI();
 }
 function fmt(t){try{return new Date(t).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"})}catch(e){return ""}}
 function renderList(){
@@ -116,36 +205,43 @@ function renderList(){
   L.innerHTML=S.saved.slice().sort((a,b)=>b.updated-a.updated).map(s=>`<div class="it"><div class="t"><b>${esc(s.name)}</b><small>คน ${people(s.counts)} · ต่างชาติ ${s.counts.foreign} · รถ ${s.counts.car} · จยย. ${s.counts.moto}<br>${fmt(s.updated)}</small></div><button data-o="${s.id}">เปิด</button><button class="d" data-x="${s.id}">ลบ</button></div>`).join("");
 }
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function all(){$("nm").value=S.current.name;nums();renderList()}
+function all(){$("nm").value=S.current.date||"";nums();renderList()}
 
+let H=[];
+function undoUI(){$("undo").disabled=!H.length}
+$("undo").onclick=()=>{const l=H.pop();if(!l)return;const c=S.current.counts;c[l.k]=Math.max(0,c[l.k]-l.d);nums();persist()};
 $("grid").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   const k=b.dataset.k,d=+b.dataset.d,c=S.current.counts;
-  c[k]=Math.max(0,c[k]+d);nums();persist();
+  const before=c[k];c[k]=Math.max(0,c[k]+d);const got=c[k]-before;
+  if(got!==0){H.push({k,d:got});if(H.length>100)H.shift()}
+  nums();persist();
   if(navigator.vibrate)try{navigator.vibrate(8)}catch(x){}
 });
-$("nm").addEventListener("input",e=>{S.current.name=e.target.value;persist()});
+$("nm").addEventListener("change",e=>{const v=e.target.value;if(!v){e.target.value=S.current.date;return}S.current.date=v;persist()});
 $("save").onclick=()=>{
   const c=S.current;
-  if(!c.name.trim()){c.name="รอบที่ "+(S.saved.length+1)}
+  if(!c.date)c.date=today();
+  c.name=fmtDate(c.date);
   const snap=JSON.parse(JSON.stringify(c.counts));
   const ex=S.saved.find(x=>x.id===c.savedId);
-  if(ex){ex.name=c.name;ex.counts=snap;ex.updated=Date.now()}
-  else{const id="r"+Date.now();S.saved.push({id,name:c.name,counts:snap,updated:Date.now()});c.savedId=id}
+  if(ex){ex.name=c.name;ex.date=c.date;ex.counts=snap;ex.updated=Date.now()}
+  else{const id="r"+Date.now();S.saved.push({id,name:c.name,date:c.date,counts:snap,updated:Date.now()});c.savedId=id}
+  relabel();const me=S.saved.find(x=>x.id===c.savedId);if(me)c.name=me.name;
   persist();all();toast("บันทึกรอบแล้ว ✓");
 };
-$("reset").onclick=()=>ask("เริ่มนับใหม่ใช่ไหม?\nตัวเลขปัจจุบันจะกลับเป็น 0 (รอบที่บันทึกไว้แล้วจะไม่หาย)",()=>{S.current=blank();persist();all();toast("เริ่มนับใหม่แล้ว")});
+$("reset").onclick=()=>ask("เริ่มนับใหม่ใช่ไหม?\nตัวเลขปัจจุบันจะกลับเป็น 0 (รอบที่บันทึกไว้แล้วจะไม่หาย)",()=>{S.current=blank();H=[];persist();all();toast("เริ่มนับใหม่แล้ว")});
 $("msg").style.whiteSpace="pre-line";
 $("list").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   if(b.dataset.o){
     const s=S.saved.find(x=>x.id===b.dataset.o);if(!s)return;
-    const open=()=>{S.current={name:s.name,counts:JSON.parse(JSON.stringify(s.counts)),savedId:s.id};persist();all();window.scrollTo({top:0,behavior:"smooth"});toast("เปิดรอบ: "+s.name)};
+    const open=()=>{S.current={name:s.name,date:s.date||iso(s.updated),counts:JSON.parse(JSON.stringify(s.counts)),savedId:s.id};H=[];persist();all();window.scrollTo({top:0,behavior:"smooth"});toast("เปิดรอบ: "+s.name)};
     if(dirty())ask("รอบปัจจุบันยังไม่ได้บันทึก ถ้าเปิดรอบอื่นข้อมูลที่ยังไม่บันทึกจะหายไป ต้องการเปิดเลยไหม?",open);else open();
   }else if(b.dataset.x){
     const s=S.saved.find(x=>x.id===b.dataset.x);if(!s)return;
     ask("ลบรอบ “"+s.name+"” ใช่ไหม? ลบแล้วกู้คืนไม่ได้",()=>{
-      S.saved=S.saved.filter(x=>x.id!==s.id);
+      S.saved=S.saved.filter(x=>x.id!==s.id);relabel();
       if(S.current.savedId===s.id)S.current.savedId=null;
       persist();renderList();toast("ลบแล้ว");
     });
@@ -168,6 +264,47 @@ $("exp").onclick=()=>{
   toast("ส่งออกไฟล์แล้ว");
 };
 if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+let page=0;
+function show(p){page=p;$("p0").hidden=p!==0;$("p1").hidden=p!==1;document.querySelectorAll(".tabs button").forEach((b,i)=>b.classList.toggle("on",i===p));if(p===1)charts();window.scrollTo(0,0)}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.p)});
+let tx=0,ty=0,tk=true;
+document.addEventListener("touchstart",e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tk=!e.target.closest("input,select,.sx,.ov")},{passive:true});
+document.addEventListener("touchend",e=>{if(!tk||$("ov").classList.contains("on"))return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)show(page?0:1)},{passive:true});
+function counts(sel){
+  if(sel==="cur")return S.current.counts;
+  if(sel==="all"){const t=Object.fromEntries(CATS.map(c=>[c[0],0]));S.saved.forEach(s=>CATS.forEach(c=>{t[c[0]]+=s.counts[c[0]]||0}));return t}
+  const s=S.saved.find(x=>x.id===sel);return s?s.counts:null;
+}
+function axis(v){const t=Math.max(v,1)/4;for(const p of [1,10,100,1000,10000,100000])for(const m of [1,2,2.5,5]){const s=m*p;if(Number.isInteger(s)&&s>=t)return s}return Math.ceil(t)}
+function charts(){
+  const sel=$("src"),keep=sel.value||"cur";
+  sel.innerHTML='<option value="cur">รอบปัจจุบัน'+(S.current.date?" ("+esc(fmtDate(S.current.date))+")":"")+'</option><option value="all">รวมทุกรอบที่บันทึก ('+S.saved.length+' รอบ)</option>'+S.saved.map(s=>'<option value="'+s.id+'">'+esc(s.name)+'</option>').join("");
+  sel.value=[...sel.options].some(o=>o.value===keep)?keep:"cur";
+  const c=counts(sel.value)||counts("cur");
+  const st=axis(Math.max(...CATS.map(k=>c[k[0]]))),top=st*4;
+  $("ch0").innerHTML='<div class="vc"><div class="plot">'+[0,1,2,3,4].map(i=>`<div class="gl" style="bottom:${i*25}%"><span>${i*st}</span></div>`).join("")+'<div class="cols2">'+CATS.map(([k])=>`<div class="vcol"><i class="${k==="car"||k==="moto"?"b2":""}" style="height:${c[k]/top*100}%"><em>${c[k]}</em></i></div>`).join("")+'</div></div><div class="vls">'+CATS.map(([k,n,i])=>`<div class="vl">${i}<br>${n}</div>`).join("")+'</div></div>';
+  const mx=Math.max(1,...CATS.map(k=>c[k[0]]));
+  $("ch1").innerHTML=CATS.map(([k,n,i])=>`<div class="br"><span>${i} ${n}</span><div class="tr"><i class="${k==="car"||k==="moto"?"b2":""}" style="width:${c[k]/mx*100}%"></i></div><b>${c[k]}</b></div>`).join("");
+  const th=c.child+c.adult+c.senior,fo=c.foreign,tt=th+fo,pc=v=>tt?Math.round(v/tt*100):0;
+  $("ch2").innerHTML=tt?`<div class="sh"><i style="width:${th/tt*100}%">${pc(th)>=12?pc(th)+"%":""}</i><i class="b2" style="width:${fo/tt*100}%">${pc(fo)>=12?pc(fo)+"%":""}</i></div><div class="lg"><span><s></s>ชาวไทย ${th}</span><span><s class="b2"></s>ต่างชาติ ${fo}</span></div>`:'<div class="emp">ยังไม่มีข้อมูล</div>';
+}
+function buildReport(){
+  const sel=$("src"),label=sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].text:"";
+  const c=counts(sel.value)||counts("cur");
+  const th=c.child+c.adult+c.senior;
+  const logo=document.querySelector(".hd img").src;
+  const rows=S.saved.slice().sort((a,b)=>(a.date||iso(a.updated)).localeCompare(b.date||iso(b.updated))||parseInt(a.id.slice(1))-parseInt(b.id.slice(1)));
+  const T=Object.fromEntries(CATS.map(k=>[k[0],0]));
+  rows.forEach(s=>CATS.forEach(k=>{T[k[0]]+=s.counts[k[0]]||0}));
+  const tr=(n,x)=>`<tr><td>${n}</td><td>${x.child}</td><td>${x.adult}</td><td>${x.senior}</td><td>${x.foreign}</td><td>${people(x)}</td><td>${x.car}</td><td>${x.moto}</td><td>${x.car+x.moto}</td></tr>`;
+  const box=(t,v)=>`<div><small>${t}</small><b>${v}</b></div>`;
+  $("rep").innerHTML=`<div class="r-h"><img src="${logo}" alt=""><div><h1>สรุปนักท่องเที่ยว<br>อุทยานแห่งชาติดอยผ้าห่มปก</h1><p>ข้อมูล: ${esc(label)}</p><p>ออกรายงานเมื่อ ${fmtDate(today())}</p></div></div>`
+  +`<div class="r-s">${box("นักท่องเที่ยว (รวมทั้งหมด)",people(c))}${box("นักท่องเที่ยวชาวไทย",th)}${box("นักท่องเที่ยวต่างชาติ",c.foreign)}${box("ยานพาหนะ (รวมทั้งหมด)",c.car+c.moto)}${box("ยานพาหนะรถยนต์",c.car)}${box("ยานพาหนะรถจักรยานยนต์",c.moto)}</div>`
+  +`<div class="r-k"><h2>แผนภูมิแท่ง</h2>${$("ch0").innerHTML}</div><div class="r-k"><h2>สัดส่วนชาวไทยและต่างชาติ</h2>${$("ch2").innerHTML}</div>`
+  +`<h2>ข้อมูลแต่ละรอบที่บันทึกไว้</h2>`+(rows.length?`<table><thead><tr><th>รอบ</th><th>เด็ก</th><th>ผู้ใหญ่</th><th>ผู้สูงอายุ</th><th>ต่างชาติ</th><th>นักท่องเที่ยวรวม</th><th>รถยนต์</th><th>รถจักรยานยนต์</th><th>ยานพาหนะรวม</th></tr></thead><tbody>${rows.map(s=>tr(esc(s.name),s.counts)).join("")}</tbody><tfoot>${tr("รวม",T)}</tfoot></table>`:"<p>ยังไม่มีรอบที่บันทึกไว้</p>");
+}
+$("pdf").onclick=()=>{buildReport();setTimeout(()=>window.print(),80)};
+$("src").onchange=charts;
 build();all();
 </script>
 </body>
