@@ -96,18 +96,8 @@ i.b2,s.b2{background:#d97706}
 .r-h img{width:64px;height:64px}
 .r-h h1{font-size:20px;line-height:1.4;margin:0}
 .r-h p{margin:2px 0 0;font-size:12px;color:var(--mu)}
-.r-s{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
-.r-s div{background:var(--soft);border-radius:8px;padding:8px 10px}
-.r-s small{display:block;font-size:11px;color:var(--mu)}
-.r-s b{font-size:20px}
 .r-k{break-inside:avoid}
 #rep h2{font-size:14px;margin:14px 0 6px;color:var(--tx)}
-#rep table{width:100%;border-collapse:collapse;font-size:11px}
-#rep th,#rep td{border:1px solid var(--bd);padding:4px 5px;text-align:center}
-#rep td:first-child,#rep th:first-child{text-align:left}
-#rep th{background:var(--soft)}
-#rep tfoot td{font-weight:700;background:var(--soft)}
-#rep tr{break-inside:avoid}
 @page{size:A4;margin:14mm}
 @media print{
 :root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--card:#fff;--tx:#111;--mu:#555;--ac:#0f766e;--acx:#fff;--bd:#ccc;--soft:#e8f1f0}
@@ -290,18 +280,9 @@ function charts(){
 }
 function buildReport(){
   const sel=$("src"),label=sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].text:"";
-  const c=counts(sel.value)||counts("cur");
-  const th=c.child+c.adult+c.senior;
   const logo=document.querySelector(".hd img").src;
-  const rows=S.saved.slice().sort((a,b)=>(a.date||iso(a.updated)).localeCompare(b.date||iso(b.updated))||parseInt(a.id.slice(1))-parseInt(b.id.slice(1)));
-  const T=Object.fromEntries(CATS.map(k=>[k[0],0]));
-  rows.forEach(s=>CATS.forEach(k=>{T[k[0]]+=s.counts[k[0]]||0}));
-  const tr=(n,x)=>`<tr><td>${n}</td><td>${x.child}</td><td>${x.adult}</td><td>${x.senior}</td><td>${x.foreign}</td><td>${people(x)}</td><td>${x.car}</td><td>${x.moto}</td><td>${x.car+x.moto}</td></tr>`;
-  const box=(t,v)=>`<div><small>${t}</small><b>${v}</b></div>`;
   $("rep").innerHTML=`<div class="r-h"><img src="${logo}" alt=""><div><h1>สรุปนักท่องเที่ยว<br>อุทยานแห่งชาติดอยผ้าห่มปก</h1><p>ข้อมูล: ${esc(label)}</p><p>ออกรายงานเมื่อ ${fmtDate(today())}</p></div></div>`
-  +`<div class="r-s">${box("นักท่องเที่ยว (รวมทั้งหมด)",people(c))}${box("นักท่องเที่ยวชาวไทย",th)}${box("นักท่องเที่ยวต่างชาติ",c.foreign)}${box("ยานพาหนะ (รวมทั้งหมด)",c.car+c.moto)}${box("ยานพาหนะรถยนต์",c.car)}${box("ยานพาหนะรถจักรยานยนต์",c.moto)}</div>`
-  +`<div class="r-k"><h2>แผนภูมิแท่ง</h2>${$("ch0").innerHTML}</div><div class="r-k"><h2>สัดส่วนชาวไทยและต่างชาติ</h2>${$("ch2").innerHTML}</div>`
-  +`<h2>ข้อมูลแต่ละรอบที่บันทึกไว้</h2>`+(rows.length?`<table><thead><tr><th>รอบ</th><th>เด็ก</th><th>ผู้ใหญ่</th><th>ผู้สูงอายุ</th><th>ต่างชาติ</th><th>นักท่องเที่ยวรวม</th><th>รถยนต์</th><th>รถจักรยานยนต์</th><th>ยานพาหนะรวม</th></tr></thead><tbody>${rows.map(s=>tr(esc(s.name),s.counts)).join("")}</tbody><tfoot>${tr("รวม",T)}</tfoot></table>`:"<p>ยังไม่มีรอบที่บันทึกไว้</p>");
+  +`<div class="r-k"><h2>แผนภูมิแท่ง</h2>${$("ch0").innerHTML}</div><div class="r-k"><h2>จำนวนแยกตามประเภท</h2>${$("ch1").innerHTML}</div><div class="r-k"><h2>สัดส่วนชาวไทยและต่างชาติ</h2>${$("ch2").innerHTML}</div>`;
 }
 $("pdf").onclick=()=>{buildReport();setTimeout(()=>window.print(),80)};
 $("src").onchange=charts;
